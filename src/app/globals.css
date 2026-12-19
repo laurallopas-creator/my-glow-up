@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* Sistema visual MY GLOW UP: fondo oscuro, antracita, verde lima, blanco, grises */
+@theme {
+  --color-bg: #0e0f11;
+  --color-surface: #1a1c1f;
+  --color-surface-2: #232629;
+  --color-line: #2a2d31;
+  --color-line-strong: #3a3e43;
+  --color-ink: #f5f6f7;
+  --color-ink-soft: #c9cdd1;
+  --color-muted: #9ba1a6;
+  --color-nav: #141517;
+  --color-lime: #c6f432;
+  --color-lime-hover: #d8ff5c;
+  --color-swap: #a9c1ff;
+  --color-free: #f6c18c;
+  --color-alert: #ff8a7a;
+
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-tile: 16px;
+  --radius-control: 14px;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+}
+
+/* Microanimaciones discretas; se desactivan con "Reducir movimiento" */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.animate-rise { animation: rise 240ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+  * { transition: none !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+}
