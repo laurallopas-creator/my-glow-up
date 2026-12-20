@@ -24,7 +24,8 @@ App publicada: https://my-glow-up-smoky.vercel.app · Código: github.com/laural
 ## Qué falta (no funciona todavía)
 
 - **Las pantallas aún no leen ni guardan datos** (tareas 4–11). Los contadores muestran «—» y los accesos rápidos están desactivados a propósito.
-- Pendiente de la usuaria: añadir las variables en Vercel, poner la dirección de la app en Supabase (Authentication › URL Configuration) y crear su cuenta.
+- Cuenta creada y confirmada el 20/12/2026; línea base cargada en la base de datos (perfil, peso, 4 medidas, objetivos, ejercicios).
+- Recomendado: desactivar nuevos registros en Supabase (Authentication › Sign In / Providers › Allow new users to sign up).
 - Tareas 4–11: perfil editable, registro de peso y medidas con gráficas, fotos, entrenamiento serie a serie, alimentación, actividad y bienestar, calendario, exportación.
 - PDF de la nutricionista: no recibido.
 - Fotos iniciales: no recibidas (se subirán directamente a la app).
@@ -50,4 +51,4 @@ Ninguno detectado en lo construido.
 
 ## Próximo paso
 
-Tras crear la cuenta: desactivar nuevos registros en Supabase. Después, conexión con ChatGPT (según su plan) y tareas 4–11.
+Conexión con ChatGPT (depende de su plan: con Plus/Pro probablemente solo lectura) y tareas 4–11.
