@@ -1,5 +1,18 @@
 # CHANGELOG — MY GLOW UP
 
+## 0.2.0 · 20/12/2026
+
+### Añadido
+- Inicio de sesión con email y contraseña, restringido al email autorizado; cierre de sesión en Perfil.
+- Al entrar por primera vez se cargan los datos de partida (`seed_my_baseline`).
+- Toda la app exige sesión salvo /login y /offline.
+
+### Cambiado
+- El service worker ya no guarda pantallas en caché (llevan datos personales); solo la página sin conexión.
+
+### Decisiones
+- Contraseña en vez de enlace por correo: en iPhone, la app instalada no comparte sesión con Safari y el enlace no dejaría la sesión abierta dentro de la app.
+
 ## 0.1.1 · 19/12/2026
 
 ### Añadido

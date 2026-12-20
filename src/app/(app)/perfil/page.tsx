@@ -1,5 +1,6 @@
 import { Card, CardTitle, PageHeader } from "@/components/ui";
 import { BASELINE } from "@/lib/baseline";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 const POINTS = [
   { label: "Entrenamiento", value: 20 },
@@ -10,7 +11,7 @@ const POINTS = [
 ];
 
 const CONNECTIONS = [
-  { label: "Base de datos (Supabase)", state: "Sin configurar" },
+  { label: "Base de datos (Supabase)", state: isSupabaseConfigured ? "Conectada" : "Sin configurar" },
   { label: "ChatGPT", state: "Sin configurar" },
   { label: "Claude", state: "Sin configurar" },
   { label: "Apple Health y báscula", state: "Sin configurar" },
@@ -60,6 +61,12 @@ export default function PerfilPage() {
           ))}
         </ul>
       </Card>
+
+      {isSupabaseConfigured ? (
+        <form action="/auth/signout" method="post">
+          <button type="submit" className="h-12 w-full rounded-[var(--radius-control)] border border-line-strong text-sm text-muted hover:text-ink">Cerrar sesión</button>
+        </form>
+      ) : null}
     </>
   );
 }

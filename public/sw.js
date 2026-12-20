@@ -1,8 +1,9 @@
 // Service worker mínimo de MY GLOW UP.
 // Guarda la "carcasa" de la app para que abra sin conexión.
 // Los datos personales NUNCA se guardan en caché: las peticiones a /api y a Supabase van siempre a la red.
-const CACHE = "glowup-shell-v1";
-const SHELL = ["/", "/alimentacion", "/entrenamiento", "/progreso", "/perfil", "/hoy-no-puedo", "/offline"];
+const CACHE = "glowup-shell-v2";
+// Solo la página sin conexión: las pantallas llevan datos personales y no se guardan en caché.
+const SHELL = ["/offline"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -35,10 +36,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Páginas: red primero; sin conexión, la copia guardada o la página offline
+  // Páginas: siempre red; sin conexión, la página offline
   if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req).catch(() => caches.match(req).then((hit) => hit || caches.match("/offline")))
-    );
+    event.respondWith(fetch(req).catch(() => caches.match("/offline")));
   }
 });
